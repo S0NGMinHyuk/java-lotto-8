@@ -3,11 +3,11 @@
 # 🛠️ 기능 목록
 
 - [x]  구매할 로또 금액 입력받기
-- [ ]  구매한 만큼 로또 발행하기 (오름차순으로 정렬하기)
-- [ ]  중복되지 않는 6개의 숫자를 뽑아 로또 만들기
+- [x]  구매한 만큼 로또 발행하기
+- [x]  중복되지 않는 6개의 숫자를 뽑아 로또 만들기 (오름차순으로 정렬하기)
 - [ ]  당첨번호 입력받기
 - [ ]  보너스 번호 입력받기
-- [ ]  발행한 로또 수량 및 번호 출력하기
+- [x]  발행한 로또 수량 및 번호 출력하기
 - [ ]  로또에 당첨번호가 몇개인지 구하기
 - [ ]  당첨 내역을 출력하기
 - [ ]  당첨금 총합 구하기
@@ -29,9 +29,9 @@
 
 - 인덴트는 2까지 허용한다.
 - 3항연산자를 쓰지 않는다.
-- `camp.nextstep.edu.missionutils`에서 제공하는 `Randoms` 및 `Console` API를 사용하여 구현해야 한다.
-    - Random 값 추출은 `camp.nextstep.edu.missionutils.Randoms`의 `pickUniqueNumbersInRange()`를 활용한다.
-    - 사용자가 입력하는 값은 `camp.nextstep.edu.missionutils.Console`의 `readLine()`을 활용한다.
+- `camp.nextstep.edu.missionutils`에서 제공하는`Randoms`및`Console`API를 사용하여 구현해야 한다.
+    - Random 값 추출은`camp.nextstep.edu.missionutils.Randoms`의`pickUniqueNumbersInRange()`를 활용한다.
+    - 사용자가 입력하는 값은`camp.nextstep.edu.missionutils.Console`의`readLine()`을 활용한다.
 - 함수(또는 메서드)의 길이가 15라인을 넘어가지 않도록 구현한다.
     - 함수(또는 메서드)가 한 가지 일만 잘 하도록 구현한다.
 - else 예약어를 쓰지 않는다.
@@ -39,7 +39,7 @@
     - 힌트: if 조건절에서 값을 return하는 방식으로 구현하면 else를 사용하지 않아도 된다.
 - Java Enum을 적용하여 프로그램을 구현한다.
 - 구현한 기능에 대한 단위 테스트를 작성한다. 단, UI(System.out, System.in, Scanner) 로직은 제외한다.
-    - 단위 테스트 작성이 익숙하지 않다면 `LottoTest`를 참고하여 학습한 후 테스트를 작성한다.
+    - 단위 테스트 작성이 익숙하지 않다면`LottoTest`를 참고하여 학습한 후 테스트를 작성한다.
 
 # 💡 개발피드백 정리
 
