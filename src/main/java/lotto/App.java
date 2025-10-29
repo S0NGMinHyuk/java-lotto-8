@@ -14,5 +14,6 @@ public class App {
     public void run() {
         int purchaseAmount = lottoService.getPurchaseAmount();
         List<Lotto> lottos = lottoService.createLottos(purchaseAmount);
+        List<Integer> answerNumber = lottoService.getAnswerNumbers();
     }
 }

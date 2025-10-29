@@ -7,7 +7,7 @@ import java.util.Set;
 import lotto.Lotto;
 
 public class ConsoleService {
-    public void printPurchaseAmount() {
+    public void requestPurchaseAmount() {
         System.out.println(MessageConstant.REQUEST_PURCHASE_AMOUNT);
     }
 
@@ -16,7 +16,7 @@ public class ConsoleService {
     }
 
     public void printError(String message) {
-        System.out.println(ErrorConstant.HEADER + message);
+        System.out.println(ErrorConstant.HEADER + message + ErrorConstant.FOOTER);
     }
 
     public void printLottos(Set<Lotto> lottos) {
@@ -29,5 +29,9 @@ public class ConsoleService {
 
     public void printBlank() {
         System.out.println();
+    }
+
+    public void requestAnswerNumbers() {
+        System.out.println(MessageConstant.REQUEST_ANSWER_NUMBER);
     }
 }

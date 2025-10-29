@@ -2,22 +2,26 @@ package service;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import constant.ErrorConstant;
+import constant.MessageConstant;
 import constant.NumberConstant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 import lotto.Lotto;
+import validation.NumberValidation;
 import validation.PurchaseValidation;
 
 public class LottoService {
 
     private final ConsoleService consoleService = new ConsoleService();
     private final PurchaseValidation purchaseValidation = new PurchaseValidation();
+    private final NumberValidation numberValidation = new NumberValidation();
 
     public Integer getPurchaseAmount() {
-        consoleService.printPurchaseAmount();
+        consoleService.requestPurchaseAmount();
         while (true) {
             String input = consoleService.readLine();
             if (!purchaseValidation.isPositiveInteger(input)) {
@@ -47,5 +51,17 @@ public class LottoService {
         );
         Collections.sort(numbers);
         return new Lotto(numbers);
+    }
+
+    public List<Integer> getAnswerNumbers() {
+        consoleService.requestAnswerNumbers();
+        while (true) {
+            List<String> input = List.of(consoleService.readLine().split(MessageConstant.COMMA));
+            if (!numberValidation.checkAnswerNumber(input)) {
+                consoleService.printError(ErrorConstant.INVALID_ANSWER_NUMBER);
+                continue;
+            }
+            return input.stream().map(Integer::parseInt).collect(Collectors.toList());
+        }
     }
 }
