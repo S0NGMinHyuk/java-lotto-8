@@ -64,4 +64,16 @@ public class LottoService {
             return input.stream().map(Integer::parseInt).collect(Collectors.toList());
         }
     }
+
+    public int getBonusNumber(List<Integer> answerNumbers) {
+        consoleService.requestBonusNumber();
+        while (true) {
+            String input = consoleService.readLine();
+            if (!numberValidation.checkBonusNumber(input, answerNumbers)) {
+                consoleService.printError(ErrorConstant.INVALID_BONUS_NUMBER);
+                continue;
+            }
+            return Integer.parseInt(input);
+        }
+    }
 }

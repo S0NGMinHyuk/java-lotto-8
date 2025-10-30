@@ -41,4 +41,26 @@ public class NumberValidation {
         }
         return true;
     }
+
+    public boolean checkBonusNumber(String input, List<Integer> answerNumbers) {
+        int bonusNumber;
+        try {
+            bonusNumber = Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        if (bonusNumber < NumberConstant.LOTTO_NUMBER_MIN || bonusNumber > NumberConstant.LOTTO_NUMBER_MAX) {
+            return false;
+        }
+        return !containsValue(answerNumbers, bonusNumber);
+    }
+
+    private boolean containsValue(List<Integer> answerNumbers, int bonusNumber) {
+        for (Integer number : answerNumbers) {
+            if (number == bonusNumber) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

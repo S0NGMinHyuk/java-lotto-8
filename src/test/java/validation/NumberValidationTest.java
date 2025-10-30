@@ -34,4 +34,26 @@ class NumberValidationTest {
         Assertions.assertThat(nv.checkAnswerNumber(invalid4)).isFalse();
         Assertions.assertThat(nv.checkAnswerNumber(invalid5)).isFalse();
     }
+
+    @Test
+    void checkBonusNumber() {
+        // given
+        List<Integer> answerNumbers = List.of(1, 2, 3, 4, 5, 6);
+        String correct1 = "8";
+        String correct2 = "11";
+        String wrong1 = "1";
+        String wrong2 = "-2";
+        String wrong3 = "0";
+        String wrong4 = "46";
+        String wrong5 = "asdf";
+
+        // when, then
+        Assertions.assertThat(nv.checkBonusNumber(correct1, answerNumbers)).isTrue();
+        Assertions.assertThat(nv.checkBonusNumber(correct2, answerNumbers)).isTrue();
+        Assertions.assertThat(nv.checkBonusNumber(wrong1, answerNumbers)).isFalse();
+        Assertions.assertThat(nv.checkBonusNumber(wrong2, answerNumbers)).isFalse();
+        Assertions.assertThat(nv.checkBonusNumber(wrong3, answerNumbers)).isFalse();
+        Assertions.assertThat(nv.checkBonusNumber(wrong4, answerNumbers)).isFalse();
+        Assertions.assertThat(nv.checkBonusNumber(wrong5, answerNumbers)).isFalse();
+    }
 }

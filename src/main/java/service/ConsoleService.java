@@ -34,4 +34,8 @@ public class ConsoleService {
     public void requestAnswerNumbers() {
         System.out.println(MessageConstant.REQUEST_ANSWER_NUMBER);
     }
+
+    public void requestBonusNumber() {
+        System.out.println(MessageConstant.REQUEST_BONUS_NUMBER);
+    }
 }

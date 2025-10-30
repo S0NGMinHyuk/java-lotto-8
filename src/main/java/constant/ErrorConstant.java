@@ -8,4 +8,5 @@ public class ErrorConstant {
             + NumberConstant.LOTTO_NUMBER_LENGTH
             + "개를 입력해주세요. ("
             + NumberConstant.LOTTO_NUMBER_MIN + "~" + NumberConstant.LOTTO_NUMBER_MAX + ")";
+    public static final String INVALID_BONUS_NUMBER = "보너스 번호가 양수값이 아니거나, 당첨 번호와 중복됩니다.";
 }
