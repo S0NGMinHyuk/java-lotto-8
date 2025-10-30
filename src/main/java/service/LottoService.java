@@ -76,4 +76,28 @@ public class LottoService {
             return Integer.parseInt(input);
         }
     }
+
+    public List<Integer> getLottoResult(List<Lotto> myLottos, List<Integer> answerNumber, int bonusNumber) {
+        int[] results = new int[NumberConstant.LOTTO_NUMBER_LENGTH + 2];
+        for (Lotto lotto : myLottos) {
+            results[getResult(lotto, answerNumber, bonusNumber)]++;
+        }
+        return null;
+    }
+
+    private int getResult(Lotto lotto, List<Integer> answerNumber, int bonusNumber) {
+        int count = 0;
+        for (Integer number : answerNumber) {
+            if (lotto.getNumbers().contains(number)) {
+                count++;
+            }
+        }
+        if (count == answerNumber.size()) {
+            count++;
+        }
+        if (count == 5 && lotto.getNumbers().contains(bonusNumber)) {
+            count++;
+        }
+        return count;
+    }
 }

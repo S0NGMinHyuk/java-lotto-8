@@ -13,8 +13,9 @@ public class App {
 
     public void run() {
         int purchaseAmount = lottoService.getPurchaseAmount();
-        List<Lotto> lottos = lottoService.createLottos(purchaseAmount);
+        List<Lotto> myLottos = lottoService.createLottos(purchaseAmount);
         List<Integer> answerNumber = lottoService.getAnswerNumbers();
         int bonusNumber = lottoService.getBonusNumber(answerNumber);
+        List<Integer> rank_counts = lottoService.getLottoResult(myLottos, answerNumber, bonusNumber);
     }
 }
