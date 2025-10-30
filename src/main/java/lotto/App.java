@@ -17,5 +17,6 @@ public class App {
         List<Integer> answerNumber = lottoService.getAnswerNumbers();
         int bonusNumber = lottoService.getBonusNumber(answerNumber);
         List<Integer> rank_counts = lottoService.getLottoResult(myLottos, answerNumber, bonusNumber);
+        float yield = lottoService.getYield(rank_counts, myLottos.size());
     }
 }

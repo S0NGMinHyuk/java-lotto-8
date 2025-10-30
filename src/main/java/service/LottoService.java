@@ -5,7 +5,9 @@ import constant.ErrorConstant;
 import constant.MessageConstant;
 import constant.NumberConstant;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -82,7 +84,16 @@ public class LottoService {
         for (Lotto lotto : myLottos) {
             results[getResult(lotto, answerNumber, bonusNumber)]++;
         }
-        return null;
+        return Arrays.stream(results).boxed().collect(Collectors.toList());
+    }
+
+    public float getYield(List<Integer> results, int size) {
+        float income = 0;
+        HashMap<Integer, Integer> rankReward = NumberConstant.RANK_REWARD;
+        for (int i = 3; i < results.size(); i++) {
+            income += (float) results.get(i) * rankReward.get(i);
+        }
+        return income / size;
     }
 
     private int getResult(Lotto lotto, List<Integer> answerNumber, int bonusNumber) {
