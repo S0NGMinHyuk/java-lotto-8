@@ -45,11 +45,11 @@ public class LottoService {
     }
 
     private Lotto createNewLotto() {
-        List<Integer> numbers = Randoms.pickUniqueNumbersInRange(
+        List<Integer> numbers = new ArrayList<>(Randoms.pickUniqueNumbersInRange(
                 NumberConstant.LOTTO_NUMBER_MIN,
                 NumberConstant.LOTTO_NUMBER_MAX,
                 NumberConstant.LOTTO_NUMBER_LENGTH
-        );
+        ));
         Collections.sort(numbers);
         return new Lotto(numbers);
     }
