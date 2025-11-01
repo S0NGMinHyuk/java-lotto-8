@@ -30,7 +30,6 @@ public class LottoService {
                 consoleService.printError(ErrorConstant.INVALID_PURCHASE_AMOUNT);
                 continue;
             }
-            consoleService.printBlank();
             return Integer.parseInt(input);
         }
     }
@@ -87,13 +86,18 @@ public class LottoService {
         return Arrays.stream(results).boxed().collect(Collectors.toList());
     }
 
-    public float getYield(List<Integer> results, int size) {
-        float income = 0;
+    public float getYield(List<Integer> results, int seedMoney) {
+        float income = (float) getIncome(results);
+        return Math.round(income / seedMoney * 1000) / 10.0F;
+    }
+
+    private Integer getIncome(List<Integer> results) {
+        int income = 0;
         HashMap<Integer, Integer> rankReward = NumberConstant.RANK_REWARD;
         for (int i = 3; i < results.size(); i++) {
-            income += (float) results.get(i) * rankReward.get(i);
+            income += results.get(i) * rankReward.get(i);
         }
-        return income / size;
+        return income;
     }
 
     private int getResult(Lotto lotto, List<Integer> answerNumber, int bonusNumber) {
@@ -106,9 +110,15 @@ public class LottoService {
         if (count == answerNumber.size()) {
             count++;
         }
-        if (count == 5 && lotto.getNumbers().contains(bonusNumber)) {
+        if (lotto.getNumbers().contains(bonusNumber)) {
             count++;
         }
         return count;
+    }
+
+    public void showResult(List<Integer> rankCounts, float yield) {
+        consoleService.printLottoStatisticHeader();
+        consoleService.printLottpStatistic(rankCounts);
+        consoleService.printTotalYield(yield);
     }
 }
