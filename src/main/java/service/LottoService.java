@@ -5,7 +5,6 @@ import constant.ErrorConstant;
 import constant.MessageConstant;
 import constant.NumberConstant;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -13,6 +12,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import lotto.Lotto;
+import lotto.LottoRank;
 import validation.NumberValidation;
 import validation.PurchaseValidation;
 
@@ -78,47 +78,72 @@ public class LottoService {
         }
     }
 
-    public List<Integer> getLottoResult(List<Lotto> myLottos, List<Integer> answerNumber, int bonusNumber) {
-        int[] results = new int[NumberConstant.LOTTO_NUMBER_LENGTH + 2];
+    public HashMap<LottoRank, Integer> getLottoResult(
+            List<Lotto> myLottos, List<Integer> answerNumber, int bonusNumber) {
+        HashMap<LottoRank, Integer> ranks = buildRankHashMap();
         for (Lotto lotto : myLottos) {
-            results[getResult(lotto, answerNumber, bonusNumber)]++;
+            LottoRank result = getResult(lotto, answerNumber, bonusNumber);
+            if (result != null) {
+                ranks.put(result, ranks.get(result) + 1);
+            }
         }
-        return Arrays.stream(results).boxed().collect(Collectors.toList());
+        return ranks;
     }
 
-    public float getYield(List<Integer> results, int seedMoney) {
+    private HashMap<LottoRank, Integer> buildRankHashMap() {
+        HashMap<LottoRank, Integer> ranks = new HashMap<>();
+        for (LottoRank lottoRank : LottoRank.values()) {
+            ranks.put(lottoRank, 0);
+        }
+        return ranks;
+    }
+
+    public float getYield(HashMap<LottoRank, Integer> results, int seedMoney) {
         float income = (float) getIncome(results);
         return Math.round(income / seedMoney * 1000) / 10.0F;
     }
 
-    private Integer getIncome(List<Integer> results) {
+    private Integer getIncome(HashMap<LottoRank, Integer> results) {
         int income = 0;
-        HashMap<Integer, Integer> rankReward = NumberConstant.RANK_REWARD;
-        for (int i = 3; i < results.size(); i++) {
-            income += results.get(i) * rankReward.get(i);
+        for (LottoRank lottoRank : LottoRank.values()) {
+            income += results.get(lottoRank) * lottoRank.getReward();
         }
         return income;
     }
 
-    private int getResult(Lotto lotto, List<Integer> answerNumber, int bonusNumber) {
+    private LottoRank getResult(Lotto lotto, List<Integer> answerNumber, int bonusNumber) {
+        int count = getCorrectNumbers(lotto, answerNumber);
+        if (count == LottoRank.FIRST.getTotalCorrectNumbers()) {
+            return LottoRank.FIRST;
+        }
+        if (count == LottoRank.SECOND.getTotalCorrectNumbers()) {
+            if (lotto.getNumbers().contains(bonusNumber)) {
+                return LottoRank.SECOND;
+            }
+            return LottoRank.THIRD;
+        }
+        if (count == LottoRank.FOURTH.getTotalCorrectNumbers()) {
+            return LottoRank.FOURTH;
+        }
+        if (count == LottoRank.FIFTH.getTotalCorrectNumbers()) {
+            return LottoRank.FIFTH;
+        }
+        return null;
+    }
+
+    private int getCorrectNumbers(Lotto lotto, List<Integer> answerNumber) {
         int count = 0;
         for (Integer number : answerNumber) {
             if (lotto.getNumbers().contains(number)) {
                 count++;
             }
         }
-        if (count == answerNumber.size()) {
-            count++;
-        }
-        if (lotto.getNumbers().contains(bonusNumber)) {
-            count++;
-        }
         return count;
     }
 
-    public void showResult(List<Integer> rankCounts, float yield) {
+    public void showResult(HashMap<LottoRank, Integer> rankCounts, float yield) {
         consoleService.printLottoStatisticHeader();
-        consoleService.printLottpStatistic(rankCounts);
+        consoleService.printLottoStatistic(rankCounts);
         consoleService.printTotalYield(yield);
     }
 }

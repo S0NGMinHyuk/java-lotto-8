@@ -3,10 +3,10 @@ package service;
 import camp.nextstep.edu.missionutils.Console;
 import constant.ErrorConstant;
 import constant.MessageConstant;
-import constant.NumberConstant;
-import java.util.List;
+import java.util.HashMap;
 import java.util.Set;
 import lotto.Lotto;
+import lotto.LottoRank;
 
 public class ConsoleService {
     public void requestPurchaseAmount() {
@@ -22,7 +22,7 @@ public class ConsoleService {
     }
 
     public void printLottos(Set<Lotto> lottos) {
-        System.out.println(lottos.size() + MessageConstant.BUY_LOG);
+        System.out.printf(MessageConstant.BUY_LOG, lottos.size());
         for (Lotto lotto : lottos) {
             System.out.println(lotto);
         }
@@ -37,30 +37,27 @@ public class ConsoleService {
     }
 
     public void printTotalYield(float yield) {
-        System.out.print(MessageConstant.FORMAT_YIELD_RESULT_FRONT);
-        System.out.printf(MessageConstant.FORMAT_YIELD_RESULT_MIDDLE, yield);
-        System.out.println(MessageConstant.FORMAT_YIELD_RESULT_BACK);
+//        System.out.print(MessageConstant.FORMAT_YIELD_RESULT_FRONT);
+//        System.out.printf(MessageConstant.FORMAT_YIELD_RESULT_MIDDLE, yield);
+//        System.out.println(MessageConstant.FORMAT_YIELD_RESULT_BACK);
+        System.out.printf(MessageConstant.FORMAT_YIELD_RESULT, yield);
     }
 
     public void printLottoStatisticHeader() {
         System.out.println(MessageConstant.LOTTO_STAT_HEADER);
     }
 
-    public void printLottpStatistic(List<Integer> rankCounts) {
-        for (int i = 3; i < rankCounts.size(); i++) {
-            printRankAndCount(i, rankCounts.get(i));
+    public void printLottoStatistic(HashMap<LottoRank, Integer> rankCounts) {
+        for (LottoRank lottoRank : LottoRank.values()) {
+            if (lottoRank == null) {
+                continue;
+            }
+            System.out.printf(MessageConstant.FORMAT_LOTTO_STATISTIC_HEADER, lottoRank.getTotalCorrectNumbers());
+            if (lottoRank == LottoRank.SECOND) {
+                System.out.print(MessageConstant.FORMAT_LOTTO_STATISTIC_BONUS_BALL);
+            }
+            System.out.printf(MessageConstant.FORMAT_LOTTO_STATISTIC_TAIL, lottoRank.getReward(),
+                    rankCounts.get(lottoRank));
         }
-    }
-
-    private void printRankAndCount(int i, Integer count) {
-        Integer reward = NumberConstant.RANK_REWARD.get(i);
-        if (i == 6) {
-            System.out.println("5개 일치, 보너스 볼 일치 (" + String.format("%,d원", reward) + ") - " + count + "개");
-            return;
-        }
-        if (i == 7) {
-            i--;
-        }
-        System.out.println(i + "개 일치 (" + String.format("%,d원", reward) + ") - " + count + "개");
     }
 }

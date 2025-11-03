@@ -1,7 +1,7 @@
 package service;
 
-import java.util.Arrays;
-import java.util.List;
+import java.util.HashMap;
+import lotto.LottoRank;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -12,7 +12,11 @@ class LottoServiceTest {
     @Test
     void getYield() {
         // given
-        List<Integer> results = Arrays.asList(0, 0, 0, 1, 0, 0, 0, 0);
+        HashMap<LottoRank, Integer> results = new HashMap<>();
+        for (LottoRank lottoRank : LottoRank.values()) {
+            results.put(lottoRank, 0);
+        }
+        results.put(LottoRank.FIFTH, 1);
         int seedMoney1 = 8000;
         int seedMoney2 = 1000;
 

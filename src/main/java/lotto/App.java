@@ -1,5 +1,6 @@
 package lotto;
 
+import java.util.HashMap;
 import java.util.List;
 import service.LottoService;
 
@@ -16,7 +17,7 @@ public class App {
         List<Lotto> myLottos = lottoService.createLottos(purchaseAmount);
         List<Integer> answerNumber = lottoService.getAnswerNumbers();
         int bonusNumber = lottoService.getBonusNumber(answerNumber);
-        List<Integer> rank_counts = lottoService.getLottoResult(myLottos, answerNumber, bonusNumber);
+        HashMap<LottoRank, Integer> rank_counts = lottoService.getLottoResult(myLottos, answerNumber, bonusNumber);
         float yield = lottoService.getYield(rank_counts, purchaseAmount);
         lottoService.showResult(rank_counts, yield);
     }
